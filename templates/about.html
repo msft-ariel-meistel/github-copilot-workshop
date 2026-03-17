@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}About — DevSupply{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>About DevSupply</h1>
+    <p>A lightweight developer equipment inventory system</p>
+</div>
+
+<section class="about-section">
+    <h2>What Is This?</h2>
+    <p>DevSupply is a small inventory and ordering application for developer equipment.
+    It tracks products across categories (Electronics, Accessories, Furniture), manages
+    stock levels, and processes orders with status tracking.</p>
+
+    <h2>Technologies</h2>
+    <ul class="tech-list">
+        <li><strong>Python 3.11+</strong> — Backend runtime</li>
+        <li><strong>Flask 3.x</strong> — Web framework</li>
+        <li><strong>SQLite</strong> — Database (via the stdlib <code>sqlite3</code> module)</li>
+        <li><strong>Jinja2</strong> — Template rendering</li>
+        <li><strong>pytest</strong> — Test suite</li>
+    </ul>
+
+    <h2>API Endpoints</h2>
+    <div class="best-practices">
+        <div class="practice-card">
+            <h3>Products</h3>
+            <p><code>GET /api/products</code> — list all (filter by <code>?category=</code>)<br>
+               <code>POST /api/products</code> — create a product<br>
+               <code>GET /api/products/&lt;id&gt;</code> — get one product</p>
+        </div>
+        <div class="practice-card">
+            <h3>Orders</h3>
+            <p><code>GET /api/orders</code> — list all (filter by <code>?status=</code>)<br>
+               <code>POST /api/orders</code> — place an order (checks stock)</p>
+        </div>
+    </div>
+</section>
+
+<div class="back-link">
+    <a href="/">← Back to Products</a>
+</div>
+{% endblock %}

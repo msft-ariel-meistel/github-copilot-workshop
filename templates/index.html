@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}DevSupply — Developer Equipment{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>DevSupply</h1>
+    <p class="hero-subtitle">Quality gear for developers, shipped fast</p>
+</div>
+
+<section class="intro-section">
+    <h2>Inventory at a Glance</h2>
+    <p>We stock <strong>{{ stats.total }}</strong> products with <strong>{{ stats.total_stock }}</strong> units ready to ship.</p>
+</section>
+
+<section class="features-section">
+    <h2>Featured Products</h2>
+    <div class="features-grid">
+        {% for product in products %}
+        <div class="feature-card">
+            {% if product.image %}
+            <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" class="product-image">
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p class="feature-description">{{ product.category }}</p>
+            <div class="feature-example">
+                <strong>${{ "%.2f"|format(product.price) }}</strong> · {{ product.stock }} in stock
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2>Need to Place an Order?</h2>
+    <p>View recent orders or use the API to create new ones.</p>
+    <a href="/orders" class="cta-button">View Orders</a>
+</section>
+{% endblock %}

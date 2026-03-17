@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Orders — DevSupply{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Recent Orders</h1>
+    <p>Track order status across the supply chain</p>
+</div>
+
+<section class="examples-section">
+    {% if orders %}
+    <table class="orders-table" style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="text-align:left; border-bottom:2px solid #ddd;">
+                <th style="padding:10px;">ID</th>
+                <th style="padding:10px;">Product</th>
+                <th style="padding:10px;">Qty</th>
+                <th style="padding:10px;">Total</th>
+                <th style="padding:10px;">Status</th>
+                <th style="padding:10px;">Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr style="border-bottom:1px solid #eee;">
+                <td style="padding:10px;">#{{ order.id }}</td>
+                <td style="padding:10px;">{{ order.product_name }}</td>
+                <td style="padding:10px;">{{ order.quantity }}</td>
+                <td style="padding:10px;">${{ "%.2f"|format(order.price * order.quantity) }}</td>
+                <td style="padding:10px;">
+                    <span class="status-badge status-{{ order.status }}">{{ order.status }}</span>
+                </td>
+                <td style="padding:10px;">{{ order.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No orders yet. Use the API to create one:</p>
+    <pre><code>curl -X POST http://localhost:5000/api/orders \
+  -H "Content-Type: application/json" \
+  -d '{"product_id": 1, "quantity": 2}'</code></pre>
+    {% endif %}
+</section>
+
+<div class="back-link">
+    <a href="/">← Back to Products</a>
+</div>
+{% endblock %}
